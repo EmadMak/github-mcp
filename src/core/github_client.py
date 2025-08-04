@@ -1,8 +1,5 @@
 import os
 from github import Github
-from dotenv import load_dotenv
-
-load_dotenv()
 
 PAT = os.getenv("GITHUB_PAT")
 USERNAME = os.getenv("GITHUB_USERNAME")
@@ -12,6 +9,6 @@ if not PAT or not USERNAME:
 
 try:
     g = Github(PAT)
-    user = g.get_user(USERNAME)
+    user = g.get_user()
 except Exception as e:
     raise RuntimeError(f"Failed to authenticate with github: {e}")

@@ -1,0 +1,38 @@
+services:
+  mcp-server:
+    image: mcp_server
+    container_name: mcp-server
+    env_file:
+      - .env
+    ports:
+      - "9000:9000"
+    networks:
+      - mcp-network
+
+  mcp-client:
+    image: mcp_client
+    container_name: mcp-client
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    networks:
+      - mcp-network
+    depends_on:
+      - mcp-server
+
+  chat-ui:
+    image: chat_ui
+    container_name: chat-ui
+    env_file:
+      - .env
+    ports:
+      - "8501:8501"
+    networks:
+      - mcp-network
+    depends_on:
+      - mcp-client
+
+networks:
+  mcp-network:
+    driver: bridge

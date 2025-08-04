@@ -58,9 +58,9 @@ def summarize_pull_request(repo_name: str, pr_number: int) -> Optional[Dict[str,
         return
 
 @pull_requests_mcp.tool
-def merge_pull_request(repo_name: str, pr_number: str, commit_message: Optional[str] = NotSet) -> Optional[str]:
+def merge_pull_request(repo_name: str, pr_number: int, commit_message: Optional[str] = NotSet) -> Optional[str]:
     """
-    This tool is used for merging pull requests. Make sure the user always provides a PR number
+    This tool is used for merging pull requests. Make sure the user always provides a PR number. if this fails display the error message to the user
     """
     try:
         repo = user.get_repo(repo_name)
@@ -71,3 +71,20 @@ def merge_pull_request(repo_name: str, pr_number: str, commit_message: Optional[
         return f"Merge failed: {merge_status.message}"
     except Exception as e:
         return f"Error during Merging PR: {e}"
+
+@pull_requests_mcp.tool
+def close_pull_request(repo_name: str, 
+                       pr_number: int, 
+                       title: Optional[str] = NotSet,
+                       body: Optional[str] = NotSet,
+                       ) -> str:
+    """This tool is used for closed pull requests. Make sure the user always provides a pr number"""
+    try:
+        assert(pr_number, "Must provide pr_number")
+        repo = user.get_repo(repo_name)
+        pr = repo.get_pull(number=pr_number)
+        pr.edit(title=title, body=body, state="closed")
+        return "PR closed successfully"
+    except Exception as e:
+        return f"Error during closing PR: {e}"
+

@@ -1,12 +1,13 @@
 from github import Github
+from github.GithubObject import NotSet
 from core.github_client import user
-from fastmcp import FastMCP
+from fastmcp import FastMCP, Context
 from typing import List
 
 repo_management_mcp = FastMCP("repo_management_mcp")
 
 @repo_management_mcp.tool
-def create_repo(name: str, private: bool = False) -> str:
+def create_repo(name: str, private: bool = NotSet) -> str:
     """This tool is used to create a new github repository"""
     try:
        repo = user.create_repo(name=name, private=private)
