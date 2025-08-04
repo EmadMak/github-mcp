@@ -97,14 +97,5 @@ def main():
         st.text_input("FastAPI Server URL", value=FASTAPI_URL, disabled=True)
         st.caption("Update FASTAPI_URL in the code to change the server address")
         
-        st.header("Chat Statistics")
-        total_messages = len(st.session_state.messages)
-        user_messages = len([m for m in st.session_state.messages if m["role"] == "user"])
-        assistant_messages = len([m for m in st.session_state.messages if m["role"] == "assistant"])
-        
-        st.metric("Total Messages", total_messages)
-        st.metric("Your Messages", user_messages)
-        st.metric("AI Responses", assistant_messages)
-
 if __name__ == "__main__":
     main()
